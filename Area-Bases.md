@@ -29,7 +29,7 @@ The main goal for it is to provide a simple base, that enable following loading 
 ```ts
 // Inside the Redux-area module
 
-export interface IReduxFetchAreaBaseState {
+export interface IFetchAreaBaseState {
    loading: boolean,
    loadingMap: { [key: string]: boolean },
    error?: Error,
@@ -45,7 +45,7 @@ export var FetchAreaBase = (baseName = "App") => new AppArea({
       loadingMap: { },
       error: undefined,
       errorMessage: ''
-   } as IReduxFetchAreaBaseState,
+   } as IFetchAreaBaseState,
    baseFailureAction: (error: Error) => ({ error }),
    baseFailureProducer: ((draft, { error }) => {
       draft.error = error
