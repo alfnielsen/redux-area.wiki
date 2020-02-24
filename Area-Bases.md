@@ -134,7 +134,7 @@ You can make one for all part of the app or create different for different part 
 ```ts
 // Some base file that you will import into the files where your need your custom base.
 
-export myCustomBae = new AppArea({
+export const myCustomBase = new AppArea({
    baseNamePrefix: "@@MyApp",
    addNameSlashes: true,
    addShortNameSlashes: true,
@@ -166,5 +166,16 @@ export myCustomBae = new AppArea({
 })
 ```
 
-Can can then use your custom base like the `SimpleAreaBase` and `FetchAreaBase`
+You can then use your custom base like the `SimpleAreaBase` and `FetchAreaBase`
 
+```
+import { myCustomBase } from './AreaBase'
+ 
+let area = myCustomBase.AddArea({
+   namePrefix: 'MyArea',
+   state: {
+      name: ''
+   } as IMyLocalAreaState
+})
+
+```
