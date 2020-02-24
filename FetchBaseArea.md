@@ -5,6 +5,7 @@ The `FetchBaseArea` is a predefined standard area factory, that includes base fu
 The main goal for it is to provide a simple base, that enable following loading of fetch actions.
 
 ```ts
+// Inside the Redux-area module
 export var FetchBaseArea = (baseName = "App") => new AppArea({
    baseNamePrefix: "@@" + baseName,
    addNameSlashes: true,
@@ -39,6 +40,7 @@ export var FetchBaseArea = (baseName = "App") => new AppArea({
 To use the FetchBaseArea you simple have to get it form the import of redux-area:
 
 ```ts
+import { FetchBaseArea } from 'redux-area'
 export interface IMyLocalAreaState {
    readonly name: string,
 }
