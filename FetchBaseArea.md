@@ -83,10 +83,10 @@ The `EmptyAction` is auto created because you omitted `action` and `successActin
 
 In a real app you most likely would have added the `succesAction` and `succesProduce`.
 
-The `failure` is created from the `appFailure` defined in `FetchBaseGlobal`.
+The `failure` is created from the `appFailure` defined in `FetchBaseArea`.
 
 
-You can follow the loading from the loadingMap also defined in `FetchBaseGlobal`:
+You can follow the loading from the loadingMap also defined in `FetchBaseArea`:
 
 ```ts
 state.loadingMap[loadName.actionName] // a boolean (or undefined)
