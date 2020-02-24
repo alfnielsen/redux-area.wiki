@@ -36,7 +36,7 @@ export interface IFetchAreaBaseState {
    errorMessage: string,
 }
 
-export var FetchAreaBase = (baseName = "App") => new AppArea({
+export var FetchAreaBase = (baseName = "App") => new AreaBase({
    baseNamePrefix: "@@" + baseName,
    addNameSlashes: true,
    addShortNameSlashes: true,
@@ -76,7 +76,7 @@ export interface IMyLocalAreaState {
    readonly name: string,
 }
 
-let area = FetchBaseGlobal("MyApp").AddArea({
+let area = FetchBaseGlobal("MyApp").CreateArea({
    namePrefix: 'MyArea',
    state: {
       name: ''
@@ -175,7 +175,7 @@ You can then use your custom base like the `SimpleAreaBase` and `FetchAreaBase`
 ```ts
 import { myCustomBase } from './AreaBase'
  
-let area = myCustomBase.AddArea({
+let area = myCustomBase.CreateArea({
    namePrefix: 'MyArea',
    state: {
       name: ''
