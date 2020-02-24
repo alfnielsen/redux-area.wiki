@@ -132,9 +132,13 @@ You can create custom base for areas in your application.
 You can make one for all part of the app or create different for different part of your application.
 
 ```ts
-// Some base file that you will import into the files where your need your custom base.
+// AreaBase.ts
+import AreaBase from 'redux-area'
 
-export const myCustomBase = new AppArea({
+// Some base file that you will import into the files,
+// where your need your custom base.
+
+export const myCustomBase = new AreaBase({
    baseNamePrefix: "@@MyApp",
    addNameSlashes: true,
    addShortNameSlashes: true,
