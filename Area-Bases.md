@@ -2,6 +2,7 @@
 
 The `SimpleAreaBase` and `FetchAreaBase` is a predefined standard area factories.
 
+You can also create your own custom base (See the bottom of the article)
 
 ## SimpleAreaBase
 
