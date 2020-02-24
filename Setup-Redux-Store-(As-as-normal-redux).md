@@ -1,8 +1,8 @@
 The setup for a redux store is the same as normal redux:
 
-configureStore.ts
-
 ```ts
+// configureStore.ts
+
 import { createStore, combineReducers } from "redux"
 import { MyAreaRootReducer, IMyAreaState } from "./MyArea.ts"
 import { OtherAreaRootReducer, IOtherAreaState } from "./OtherAreaReducer.ts"
