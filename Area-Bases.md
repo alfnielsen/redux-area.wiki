@@ -168,7 +168,7 @@ export const myCustomBase = new AppArea({
 
 You can then use your custom base like the `SimpleAreaBase` and `FetchAreaBase`
 
-```
+```ts
 import { myCustomBase } from './AreaBase'
  
 let area = myCustomBase.AddArea({
