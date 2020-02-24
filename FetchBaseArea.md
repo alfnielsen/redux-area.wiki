@@ -5,22 +5,22 @@ The `FetchBaseArea` is a predefined standard area factory, that includes base fu
 The main goal for it is to provide a simple base, that enable following loading of fetch actions.
 
 ```ts
-export var FetchBaseArea = (appName = "App") => new AppArea({
-   appNamePrefix: "@@" + appName,
+export var FetchBaseArea = (baseName = "App") => new AppArea({
+   baseNamePrefix: "@@" + baseName,
    addNameSlashes: true,
    addShortNameSlashes: true,
-   appState: {
+   baseState: {
       loading: false,
       loadingMap: { },
       error: undefined,
       errorMessage: ''
    } as IReduxAreaBaseGlobalState,
-   appFailureAction: (error: Error) => ({ error }),
-   appFailureProducer: ((draft, { error }) => {
+   baseFailureAction: (error: Error) => ({ error }),
+   baseFailureProducer: ((draft, { error }) => {
       draft.error = error
       draft.errorMessage = error.message
    }),
-   appActionInterceptor: (act: ReduxAreaAnyAction) => ({}),
+   baseActionInterceptor: (act: ReduxAreaAnyAction) => ({}),
    interceptRequest: [(draft, { actionName }) => {
       draft.loading = true
       draft.loadingMap[actionName] = true
@@ -52,7 +52,7 @@ let area = FetchBaseGlobal("MyApp").AddArea({
 
 export const loadName = area
    .addFetch("loadName")
-   .appFailure() // This ("appFaulire") will maybe change name!
+   .baseFailure()
 
 ```
 
@@ -79,11 +79,11 @@ Your new action `loadName` has the following properties:
 }
 ```
 
-The `EmptyAction` is auto created because you omitted `action` and `successActin` from the `addFetch`.
+The `EmptyAction` is auto created because you omitted `action` and `successAction` from the `addFetch`.
 
 In a real app you most likely would have added the `succesAction` and `succesProduce`.
 
-The `failure` is created from the `appFailure` defined in `FetchBaseArea`.
+The `failure` is created from the `baseFailure` defined in `FetchBaseArea`.
 
 
 You can follow the loading from the loadingMap also defined in `FetchBaseArea`:
