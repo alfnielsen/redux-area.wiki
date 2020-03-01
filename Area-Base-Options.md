@@ -91,4 +91,9 @@ export interface IAreaBaseOptions<
    baseActionsIntercept?: TBaseActionsIntercept,
 }
 
+// With :
+export type ActionCreatorInterceptor = (options: ActionCreatorInterceptorOptions) => any
+export type ActionCreatorInterceptorOptions = { action: { type: string }, actionName: string, actionTags: string[] }
+export type Func = (...args: any) => any
+
 ```
