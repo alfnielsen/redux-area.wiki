@@ -3,7 +3,7 @@
 | *addNameSlashes*        | Should there be added slashes between name(type) part. (See baseNamePrefix) |
 | *addShortNameSlashes*   | Should there be added slashes between actionName part. (See baseNamePrefix) |
 | *baseNamePrefix*        | Action names (`type` and `actionName`) are created as a combination of: <br><br> <blockquote>`baseNamePrefix` + `namePrefix` + `name` + `fetchPostfix`</blockquote><br> `namePrefix` is defined in the area option<br><br> `name` is defined when adding an action on an area with `add` or `addFetch` |
-| *fetchPostfix*          | `fetchPostfix` is added to the action's `name` when using `addFetch`<br><br>Default values are:<br><br><blockquote> ["Request", "Success", "Failure"] </blockquote> |
+| *fetchNamePostfix*          | `fetchPostfix` is added to the action's `name` when using `addFetch`<br><br>Default values are:<br><br><blockquote> ["Request", "Success", "Failure"] </blockquote> |
 | *baseState* |The `baseState` is a state definition that will be added to all area's that uses the base.<br><br><blockquote>The `baseState` is the only strongly typed part of an area that can be used in baseFailure and baseInterceptions</blockquote> |
 | *baseFailureAction*<br>*baseFailureProducer* | The `baseFailureAction` and `baseFailureProducer` can be added for generalized error handling for fetches. <br><br> When both is defined each area action can use the `.baseFailure()` instead of creating a custom failureAction/produce. |
 | *baseActionInterceptor* |The `baseActionInterceptor` is an experimental feature and is not finally supported.<br><br>It will give the possibility to intercept all action creators, adding props to all action. |
