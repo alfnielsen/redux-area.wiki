@@ -6,8 +6,8 @@ All options area listed here:
 
 | Option                  | *Description* |
 |:--------------------------|---------------|
-| *namePrefix*        | Action names (`type` and `actionName`) are created as a combination of: <br><br> <blockquote>`baseNamePrefix` + `namePrefix` + `name` + `namePostfix`</blockquote><br> `namePrefix` is defined in the area option<br><br> `name` is defined when adding an action on an area with `add` or `addFetch` |
-| *baseState* |The `baseState` is a state definition that will be added to all area's that uses the base.<br><br><blockquote>The `baseState` is the only strongly typed part of an area that can be used in baseFailure and baseInterceptions</blockquote> |
+| *state* |The `state` is a state definition that thefined the area state combined with any baseState form it's AreaBase). |
+| *namePrefix* | Action names (`type` and `actionName`) are created as a combination of: <br><br> <blockquote>`baseNamePrefix` + `namePrefix` + `name` + `namePostfix`</blockquote><br> `namePrefix` is defined in the area option<br><br> `name` is defined when adding an action on an area with `add` or `addFetch` |
 | *tags* | A list of tags added to all methods in this area |
 | *areaFailureAction*<br>*areaFailureProducer* | The `areaFailureAction` and `areaFailureProducer` can be added for generalized error handling for fetches. <br><br> When both is defined each area action can use the `.areaFailure()` instead of creating a custom failureAction/produce. |
 | *areaInterceptors* | The `areaInterceptors` are a map of `tag` interceptors. <br><br>See [Tags and interception](https://github.com/alfnielsen/redux-area/wiki/Tags-and-interception) for more details |
