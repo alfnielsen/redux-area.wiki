@@ -36,6 +36,7 @@ export interface IFetchAreaBaseState {
    errorMessage: string,
 }
 
+
 export var FetchAreaBase = (baseName = "App") => new AreaBase({
    baseNamePrefix: "@@" + baseName,
    addNameSlashes: true,
@@ -51,19 +52,23 @@ export var FetchAreaBase = (baseName = "App") => new AreaBase({
       draft.error = error
       draft.errorMessage = error.message
    }),
-   baseActionInterceptor: (act: ReduxAreaAnyAction) => ({}),
-   interceptRequest: [(draft, { actionName }) => {
-      draft.loading = true
-      draft.loadingMap[actionName] = true
-   }],
-   interceptSuccess: [(draft, { actionName }) => {
-      draft.loading = false
-      draft.loadingMap[actionName] = false
-   }],
-   interceptFailure: [(draft, action) => {
-      draft.loading = false
-      draft.loadingMap[action.actionName] = false
-   }]
+   baseActionsIntercept: ({ actionName }: ActionCreatorInterceptorOptions) => ({
+      actionName
+   }),
+   baseInterceptors: {
+      "Request": [(draft, { actionName }) => {
+         draft.loading = true
+         draft.loadingMap[actionName] = true
+      }],
+      "Success": [(draft, { actionName }) => {
+         draft.loading = false
+         draft.loadingMap[actionName] = false
+      }],
+      "Failure": [(draft, { actionName }) => {
+         draft.loading = false
+         draft.loadingMap[actionName] = false
+      }]
+   }
 })
 ```
 
