@@ -1,7 +1,6 @@
-When creating a [Custom Area Base](https://github.com/alfnielsen/redux-area/wiki/Custom-Area-Base)
-there are a lot of options to define how the base should be. 
+When creating an area there are a lot of options to define. 
 
-For examples on how to create a [Custom Area Base](https://github.com/alfnielsen/redux-area/wiki/Custom-Area-Base), see the [Predefined Area Bases](https://github.com/alfnielsen/redux-area/wiki/Predefined-Area-Bases)
+For examples see [Custom Area Base](https://github.com/alfnielsen/redux-area/wiki/Custom-Area-Base), and [Predefined Area Bases](https://github.com/alfnielsen/redux-area/wiki/Predefined-Area-Bases)
 
 All options area listed here:
 
@@ -10,8 +9,10 @@ All options area listed here:
 | *namePrefix*        | Action names (`type` and `actionName`) are created as a combination of: <br><br> <blockquote>`baseNamePrefix` + `namePrefix` + `name` + `namePostfix`</blockquote><br> `namePrefix` is defined in the area option<br><br> `name` is defined when adding an action on an area with `add` or `addFetch` |
 | *baseState* |The `baseState` is a state definition that will be added to all area's that uses the base.<br><br><blockquote>The `baseState` is the only strongly typed part of an area that can be used in baseFailure and baseInterceptions</blockquote> |
 | *tags* | A list of tags added to all methods in this area |
+| *areaFailureAction*<br>*areaFailureProducer* | The `areaFailureAction` and `areaFailureProducer` can be added for generalized error handling for fetches. <br><br> When both is defined each area action can use the `.areaFailure()` instead of creating a custom failureAction/produce. |
+
+| *areaInterceptors* | The `areaInterceptors` are a map of `tag` interceptors. <br><br>See [Tags and interception](https://github.com/alfnielsen/redux-area/wiki/Tags-and-interception) for more details |
 | *actionInterceptor* |The `baseActionInterceptor` is an experimental feature and is not finally supported.<br><br>It will give the possibility to intercept all action creators, adding props to all action. |
-| *baseInterceptors* | The `baseInterceptors` are a map of `tag` interceptors. <br><br>See [Tags and interception](https://github.com/alfnielsen/redux-area/wiki/Tags-and-interception) for more details |
 
  ??? UNDER CONSTRCUTION ??
 --- 
