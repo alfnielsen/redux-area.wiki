@@ -1,0 +1,18 @@
+Each `produce` can be intercepted by `tag-interceptors`.
+
+The `tag-interceptors` are defined in the BaseArea Options and/or the Area Options.
+
+As a second argument for all `add` and `addFetch` method, you can add tags. 
+
+Each method will the intercepted by any matching `tag-interceptors`.
+
+They are a couple of build in tags that are added automatically:
+
+|     Tag   |  Auto Added to..               | Intercepted in standard areas: |
+|:----------|--------------------------------|-------------|
+| 'All'     | ..all Methods                  | No |
+| 'Normal'  | ..all methods using `add`      | No |
+| 'Fetch'   | ..all methods using `addFetch` | No |
+| 'Request' | ..the `request` producer in `addFetch` | FetchBase |
+| 'Success' | ..the `success` producer in `addFetch` | FetchBase |
+| 'Failure' | ..the `failure` producer in `addFetch` | FetchBase |
