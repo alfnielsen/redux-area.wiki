@@ -74,26 +74,21 @@ The `baseInterceptFailure` intercept all `addFetch` failureProducers.
 The full interface for AreaBase Options is defined as:
 
 ```ts
-interface IAreaBaseOptions<
-  TAreaBaseState,
-  TBaseStandardFailure extends Func,
-  TAreaBaseActionType extends any
-> {
-  baseNamePrefix: string
-  addNameSlashes?: boolean
-  addShortNameSlashes?: boolean
-  fetchPostfix?: string[]
-  baseState: TAreaBaseState
-  baseFailureAction?: TBaseStandardFailure
-  baseFailureProducer?: (
-    draft: Draft<TAreaBaseState>,
-    action: ReturnType<TBaseStandardFailure>
-  ) => void
-  baseActionInterceptor?: ActionCreatorInterceptor<TAreaBaseActionType>
-  baseInterceptNormal?: TIntercept<TAreaBaseState, TAreaBaseActionType>[]
-  baseInterceptRequest?: TIntercept<TAreaBaseState, TAreaBaseActionType>[]
-  baseInterceptSuccess?: TIntercept<TAreaBaseState, TAreaBaseActionType>[]
-  baseInterceptFailure?: TIntercept<TAreaBaseState, TAreaBaseActionType>[]
+
+export interface IAreaBaseOptions<
+   TBaseState,
+   TBaseStandardFailure extends Func,
+   TBaseActionsIntercept extends ActionCreatorInterceptor
+   > {
+   baseState: TBaseState
+   baseNamePrefix?: string,
+   fetchNamePostfix?: string[]
+   addNameSlashes?: boolean,
+   addShortNameSlashes?: boolean,
+   baseFailureAction?: TBaseStandardFailure,
+   baseFailureProducer?: (draft: Draft<TBaseState>, action: ReturnType<TBaseStandardFailure>) => void
+   baseInterceptors?: { [tag: string]: TIntercept<TBaseState, ReturnType<TBaseActionsIntercept>>[] }
+   baseActionsIntercept?: TBaseActionsIntercept,
 }
 
 ```
