@@ -14,30 +14,35 @@ export const myCustomBase = new AreaBase({
    addNameSlashes: true,
    addShortNameSlashes: true,
    baseState: {
-      propertyThatShouldBeOnEveryArea: string,
+      propertyThatShouldBeOnEveryArea: string, // Define props for all area's
       loading: false,
       loadingMap: { },
       error: undefined,
       errorMessage: ''
-   } as IReduxAreaBaseGlobalState,
+   } as IFetchAreaBaseState,
    baseFailureAction: (error: Error) => ({ error }),
    baseFailureProducer: ((draft, { error }) => {
       draft.error = error
       draft.errorMessage = error.message
    }),
-   baseActionInterceptor: (act: ReduxAreaAnyAction) => ({}),
-   interceptRequest: [(draft, { actionName }) => {
-      draft.loading = true
-      draft.loadingMap[actionName] = true
-   }],
-   interceptSuccess: [(draft, { actionName }) => {
-      draft.loading = false
-      draft.loadingMap[actionName] = false
-   }],
-   interceptFailure: [(draft, action) => {
-      draft.loading = false
-      draft.loadingMap[action.actionName] = false
-   }]
+   baseActionsIntercept: ({ actionName, actionsTags }: ActionCreatorInterceptorOptions) => ({
+      actionName,
+      actionsTags // In this custom Base we want to add the actionsTags to all actions!
+   }),
+   baseInterceptors: {
+      "Request": [(draft, { actionName }) => {
+         draft.loading = true
+         draft.loadingMap[actionName] = true
+      }],
+      "Success": [(draft, { actionName }) => {
+         draft.loading = false
+         draft.loadingMap[actionName] = false
+      }],
+      "Failure": [(draft, { actionName }) => {
+         draft.loading = false
+         draft.loadingMap[actionName] = false
+      }]
+   }
 })
 ```
 
