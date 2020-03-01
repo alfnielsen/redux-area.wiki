@@ -1,3 +1,10 @@
+When creating a [Custom Area Base](https://github.com/alfnielsen/redux-area/wiki/Custom-Area-Base)
+there are a lot of options to define how the base should be. 
+
+For examples on how to create a Custom Area Base, see the Predefined Area Bases
+
+All options area listed here:
+
 | Option                  | *Description* |
 |:--------------------------|---------------|
 | *addNameSlashes*        | Should there be added slashes between name(type) part. (See baseNamePrefix) |
