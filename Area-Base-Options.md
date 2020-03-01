@@ -1,7 +1,7 @@
 When creating a [Custom Area Base](https://github.com/alfnielsen/redux-area/wiki/Custom-Area-Base)
 there are a lot of options to define how the base should be. 
 
-For examples on how to create a Custom Area Base, see the Predefined Area Bases
+For examples on how to create a [Custom Area Base](https://github.com/alfnielsen/redux-area/wiki/Custom-Area-Base), see the [Predefined Area Bases](https://github.com/alfnielsen/redux-area/wiki/Predefined-Area-Bases)
 
 All options area listed here:
 
