@@ -1,5 +1,3 @@
-# Predefined Area Bases
-
 The `SimpleAreaBase` and `FetchAreaBase` is a predefined standard area factories.
 
 You can also create your own custom base (See [Custom Area Base](https://github.com/alfnielsen/redux-area/wiki/Custom-Area-Base))
