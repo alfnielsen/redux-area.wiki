@@ -1,6 +1,6 @@
 Each `produce` can be intercepted by `tag-interceptors`.
 
-The `tag-interceptors` are defined in the BaseArea Options and/or the Area Options.
+The `tag-interceptors` are defined in the [BaseArea Options](Predefined) and/or the Area Options.
 
 As a second argument for all `add` and `addFetch` method, you can add tags. 
 
