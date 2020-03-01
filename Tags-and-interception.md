@@ -13,7 +13,7 @@ There are a couple of build in tags that are added automatically:
 
 |     Tag   |  Auto Added to..               | Intercepted in standard areas: |
 |:----------|--------------------------------|-------------|
-| 'All'     | ..all Methods                  | No |
+| 'All'     | ..all methods                  | No |
 | 'Normal'  | ..all methods using `add`      | No |
 | 'Fetch'   | ..all methods using `addFetch` | No |
 | 'Request' | ..the `request` producer in `addFetch` | FetchBase |
