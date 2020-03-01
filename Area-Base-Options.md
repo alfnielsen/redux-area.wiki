@@ -14,7 +14,7 @@ All options area listed here:
 | *baseState* |The `baseState` is a state definition that will be added to all area's that uses the base.<br><br><blockquote>The `baseState` is the only strongly typed part of an area that can be used in baseFailure and baseInterceptions</blockquote> |
 | *baseFailureAction*<br>*baseFailureProducer* | The `baseFailureAction` and `baseFailureProducer` can be added for generalized error handling for fetches. <br><br> When both is defined each area action can use the `.baseFailure()` instead of creating a custom failureAction/produce. |
 | *baseActionInterceptor* |The `baseActionInterceptor` is an experimental feature and is not finally supported.<br><br>It will give the possibility to intercept all action creators, adding props to all action. |
-| *baseInterceptors* | The `baseInterceptors` are a map of `tag` interceptors. <br><br>See [tags and interceptors](https://github.com/alfnielsen/redux-area/wiki/Tags-And-Interceptors) for more details |
+| *baseInterceptors* | The `baseInterceptors` are a map of `tag` interceptors. <br><br>See [Tags and interception](https://github.com/alfnielsen/redux-area/wiki/Tags-and-interception) for more details |
 
 --- 
 
