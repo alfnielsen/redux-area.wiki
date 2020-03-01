@@ -1,4 +1,4 @@
-##Welcome to the redux-area wiki!
+## Welcome to the redux-area wiki!
 
 In the section to the right you can read about all parts of redux-area.
 
