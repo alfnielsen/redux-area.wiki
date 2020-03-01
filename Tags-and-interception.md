@@ -6,7 +6,10 @@ As a second argument for all `add` and `addFetch` method, you can add tags.
 
 Each method will the intercepted by any matching `tag-interceptors`.
 
-They are a couple of build in tags that are added automatically:
+
+### Standard tags
+
+There are a couple of build in tags that are added automatically:
 
 |     Tag   |  Auto Added to..               | Intercepted in standard areas: |
 |:----------|--------------------------------|-------------|
