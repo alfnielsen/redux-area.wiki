@@ -16,10 +16,11 @@ _(You can omit `yarn` and use `npm i <command>` instead)_
 ```
 >> yarn add redux react-redux redux-area
 ```
-- Note for testing redux-area version 0.4.0 you need to add @next: redux-area@next
+- Note for testing redux-area version 0.4.0 you need to add @next: `redux-area@next`
 
 
 This is you can now start you project, happy hacking!
 
 
 ### Standard file:
+
