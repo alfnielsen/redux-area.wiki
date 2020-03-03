@@ -48,13 +48,13 @@ In this example we use the `FetchAreaBase`, but add tags on the area and the loa
 import { FetchAreaBase } from './AreaBase'
  
 let area = FetchAreaBase('MyApp').CreateArea({
-   namePrefix: 'MyArea',
+   namePrefix: 'NameArea',
    tags: ['Important', 'User'],
    state: {
       name: ''
    }
 })
-//
+// Actions
 const loadName = area
    .addFetch('loadName', ['Loader'])
    .successAction((name: string) => ({ name }))
@@ -62,6 +62,12 @@ const loadName = area
       draft.name = name
    })
    .baseFailure()
+
+const clearName = area
+   .add('clearName', ['Clearing'])
+   .produce((draft, { name }) => {
+      draft.name = ''
+   })
 
 ```
 
@@ -77,4 +83,13 @@ loadName = {
 
 ```
 
+The `clearName` is one action and will have these tags and property:
 
+```ts
+clearName = () => // <- tag: ['All', 'Normal', 'Important', 'User', 'Clearing'] 
+   { 
+      type: '@@MyApp/NameArea/clearName/Normal', 
+      actionName: 'clearName' // The FetchAreaBase add the actionNames in its baseActionIntector
+   }
+
+```
