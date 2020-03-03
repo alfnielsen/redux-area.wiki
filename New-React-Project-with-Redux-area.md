@@ -1,0 +1,25 @@
+This is a command list for being up and running with a new project in minutes:
+
+> You need to have [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git), [Npm](https://www.npmjs.com/get-npm) and [Yarn](https://classic.yarnpkg.com/en/docs/install/#mac-stable) installed
+
+_(You can omit `yarn` and use `npm i <command>` instead)_
+
+ - Add create react app with typescript template (this take a minute or two)
+```
+>> yarn create react-app my-app --template typescript
+```
+- Add typescript and test
+```
+>> yarn add typescript @types/node @types/react @types/react-dom @types/jest
+```
+- Add redux packages including redux-area
+```
+>> yarn add redux react-redux redux-area
+```
+- Note for testing redux-area version 0.4.0 you need to add @next: redux-area@next
+
+
+This is you can now start you project, happy hacking!
+
+
+### Standard file:
