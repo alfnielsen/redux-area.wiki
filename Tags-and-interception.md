@@ -16,6 +16,6 @@ There are a couple of build in tags that are added automatically:
 | 'All'     | ..all methods                  | No |
 | 'Normal'  | ..all methods using `add`      | No |
 | 'Fetch'   | ..all methods using `addFetch` | No |
-| 'Request' | ..the `request` producer in `addFetch` | FetchBase |
-| 'Success' | ..the `success` producer in `addFetch` | FetchBase |
-| 'Failure' | ..the `failure` producer in `addFetch` | FetchBase |
+| 'Request' | ..the `request` producer in `addFetch` | FetchAreaBase |
+| 'Success' | ..the `success` producer in `addFetch` | FetchAreaBase |
+| 'Failure' | ..the `failure` producer in `addFetch` | FetchAreaBase |
