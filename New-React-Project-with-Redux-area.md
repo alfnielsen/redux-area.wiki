@@ -4,19 +4,26 @@ This is a command list for being up and running with a new project in minutes:
 
 _(You can omit `yarn` and use `npm i <command>` instead)_
 
- - Add create react app with typescript template (this take a minute or two)
+Add create react app with typescript template (this take a minute or two)
 ```
 >> yarn create react-app my-app --template typescript
 ```
-- Add typescript and test
+Add typescript and test
 ```
 >> yarn add typescript @types/node @types/react @types/react-dom @types/jest
 ```
-- Add redux packages including redux-area
+Add redux packages including redux-area
 ```
 >> yarn add redux react-redux redux-area
 ```
-- Note for testing redux-area version 0.4.0 you need to add @next: `redux-area@next`
+Note for testing redux-area version 0.4.0 you need to add @next: `redux-area@next`
+
+Now add redux devtools (You need to install the [Browser extension](http://extension.remotedev.io/) as well)
+```
+>> yarn add -D redux-devtools-extension
+```
+
+
 
 
 This is you can now start you project, happy hacking!
