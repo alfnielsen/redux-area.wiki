@@ -82,11 +82,11 @@ ReactDOM.render(
 serviceWorker.unregister()
 ```
 
-**config/AreaBase.ts**
+**config/AppAreaBase.ts**
 ```ts
 import AreaBase, { ActionCreatorInterceptorOptions } from 'redux-area'
 
-export const myCustomBase = new AreaBase({
+export const AppAreaBase = new AreaBase({
    baseNamePrefix: "@@MyApp",
    addNameSlashes: true,
    addShortNameSlashes: true,
@@ -127,8 +127,6 @@ export const myCustomBase = new AreaBase({
       }]
    }
 })
-
-
 ```
 
 **logic/MyArea.ts**
