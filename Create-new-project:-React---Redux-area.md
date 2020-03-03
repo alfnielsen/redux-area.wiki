@@ -132,11 +132,11 @@ export const AppAreaBase = new AreaBase({
 **logic/MyArea.ts**
 ```ts
 import { useCreateArea } from "react-redux-action-dispatchers-hook"
-import { FetchAreaBase } from 'redux-area'
 
+import { AppAreaBase } from "../config/AppAreaBase"
 import { storeState } from "../config/configureStore"
 
-let area = FetchAreaBase("MyApp").CreateArea({
+let area = AppAreaBase.CreateArea({
    namePrefix: 'MyArea',
    state: {
       name: ''
@@ -151,6 +151,7 @@ export const loadName = area
    })
    .baseFailure()
 
+
 export const useLoadName = () =>
    useCreateArea(
       {
@@ -159,6 +160,6 @@ export const useLoadName = () =>
       (state: typeof storeState) => state.myArea
    )
 
-export const MyAreaRootReducer = area.rootReducer()
 
+export const MyAreaRootReducer = area.rootReducer()
 ```
