@@ -35,15 +35,20 @@ This is you can now start you project, happy hacking!
 import { combineReducers, createStore } from "redux"
 import { composeWithDevTools } from 'redux-devtools-extension/developmentOnly'
 
-import { IMyAreaState, MyAreaRootReducer } from "../logic/MyArea"
+import { MyAreaRootReducer, MyAreaState } from "../logic/MyArea"
+
+// Define Store State
+export interface IStoreState {
+   myArea: MyAreaState
+}
 
 // Combine different areas into the store root reducer
 export const storeState = {
-   myArea: IMyAreaState
+   myArea: MyAreaRootReducer
 }
 
 // Normal redux store setup
-const configureStore = () => {
+export const configureStore = () => {
    const newStore = createStore(
       combineReducers(storeState),
       composeWithDevTools()
@@ -134,7 +139,7 @@ export const AppAreaBase = new AreaBase({
 import { useCreateArea } from "react-redux-action-dispatchers-hook"
 
 import { AppAreaBase } from "../config/AppAreaBase"
-import { storeState } from "../config/configureStore"
+import { IStoreState } from "../config/configureStore"
 
 let area = AppAreaBase.CreateArea({
    namePrefix: 'MyArea',
@@ -150,17 +155,25 @@ export const loadName = area
       draft.name = name
    })
    .baseFailure()
+//
 
+export const setName = area
+   .add('setName')
+   .action((name: string) => ({ name }))
+   .produce((draft, { name }) => {
+      draft.name = name
+   })
 
-export const useLoadName = () =>
+export const useMyArea = () =>
    useCreateArea(
       {
          loadNameRequest: loadName.request,
-         loadNameSuccess: loadName.success
+         loadNameSuccess: loadName.success,
+         setName
       },
-      (state: typeof storeState) => state.myArea
+      (state: IStoreState) => state.myArea
    )
 
-
+export type MyAreaState = typeof area.initialState
 export const MyAreaRootReducer = area.rootReducer()
 ```
