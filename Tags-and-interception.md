@@ -44,7 +44,7 @@ You can also add 'normal' (non-immer) reducers with `add` if you find the need f
 
 In this example we use the `FetchAreaBase`, but add tags on the area and the loadName fetch method.
 
-```
+```ts
 import { FetchAreaBase } from './AreaBase'
  
 let area = FetchAreaBase('MyApp').CreateArea({
@@ -57,8 +57,8 @@ let area = FetchAreaBase('MyApp').CreateArea({
 //
 const loadName = area
    .addFetch('loadName', ['Loader'])
-   .successAction((name:string)=>({ name }))
-   .successProduce((draft, { name })=>{
+   .successAction((name: string) => ({ name }))
+   .successProduce((draft, { name }) => {
       draft.name = name
    })
    .baseFailure()
@@ -67,7 +67,7 @@ const loadName = area
 
 The `loadName` will have 3 action and the actionName property:
 
-```
+```ts
 loadName = {
     request: (...), // <- tag: ['All', 'Fetch', 'Important', 'User', 'Loader', 'Request'] 
     success: (...), // <- tag: ['All', 'Fetch', 'Important', 'User', 'Loader', 'Success']
