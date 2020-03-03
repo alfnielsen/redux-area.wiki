@@ -79,37 +79,85 @@ ReactDOM.render(
 serviceWorker.unregister()
 ```
 
+**config/AreaBase.ts**
+```
+import AreaBase, { ActionCreatorInterceptorOptions } from 'redux-area'
+
+export const myCustomBase = new AreaBase({
+   baseNamePrefix: "@@MyApp",
+   addNameSlashes: true,
+   addShortNameSlashes: true,
+   baseState: {
+      loading: false,
+      loadingMap: {} as { [key: string]: boolean },
+      errorMap: {} as { [key: string]: { current: number, total: number, lastTime: number, message: string, error?: Error } },
+   },
+   baseFailureAction: (error: Error) => ({ error }),
+   baseFailureProducer: ((draft, { error, actionName }) => {
+      if (!draft.errorMap[actionName]) {
+         draft.errorMap[actionName] = { current: 0, total: 0, lastTime: 0, message: '', error: undefined }
+      }
+      draft.errorMap[actionName].error = error
+      draft.errorMap[actionName].message = error.message
+      draft.errorMap[actionName].current++
+      draft.errorMap[actionName].total++
+      draft.errorMap[actionName].lastTime = (new Date()).getTime()
+   }),
+   baseActionsIntercept: ({ actionName }: ActionCreatorInterceptorOptions) => ({
+      actionName
+   }),
+   baseInterceptors: {
+      "Request": [(draft, { actionName }) => {
+         draft.loading = true
+         draft.loadingMap[actionName] = true
+      }],
+      "Success": [(draft, { actionName }) => {
+         draft.loading = false
+         draft.loadingMap[actionName] = false
+         if (draft.errorMap[actionName]) {
+            draft.errorMap[actionName].current = 0
+         }
+      }],
+      "Failure": [(draft, { actionName }) => {
+         draft.loading = false
+         draft.loadingMap[actionName] = false
+      }]
+   }
+})
+
 
 ```
-import { FetchAreaBase } from "redux-area";
-import { useCreateArea } from "react-redux-action-dispatchers-hook";
-import { storeState } from "./configureStore";
 
-const area = FetchAreaBase(")({
-  name: "My name"
-});
-area.options({
-  namePrefix: "@MyArea/"
-});
+**logic/MyArea.ts**
+```
+import { useCreateArea } from "react-redux-action-dispatchers-hook"
+import { FetchAreaBase } from 'redux-area'
 
-const updateName = area
-  .add("updateName")
-  .action((name: string) => ({
-    name
-  }))
-  .produce((draft, { name }) => {
-    draft.name = name;
-  });
+import { storeState } from "../config/configureStore"
 
-// # Export Area
-export const useMyArea = () =>
-  useCreateArea(
-    {
-      updateName
-    },
-    (state: typeof globalRootReducer) => state.myArea
-  );
+let area = FetchAreaBase("MyApp").CreateArea({
+   namePrefix: 'MyArea',
+   state: {
+      name: ''
+   }
+})
+//
+export const loadName = area
+   .addFetch('loadName')
+   .successAction((name: string) => ({ name }))
+   .successProduce((draft, { name }) => {
+      draft.name = name
+   })
+   .baseFailure()
 
-export const MyAreaRootReducer = area.rootReducer();
+export const useLoadName = () =>
+   useCreateArea(
+      {
+         loadName: loadName.request
+      },
+      (state: typeof storeState) => state.myArea
+   )
+
+export const MyAreaRootReducer = area.rootReducer()
 
 ```
