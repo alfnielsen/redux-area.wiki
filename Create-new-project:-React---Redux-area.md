@@ -30,7 +30,7 @@ This is you can now start you project, happy hacking!
 
 
 ### Standard file:
-**configureStore.ts**
+**config/configureStore.ts**
 ```ts
 import { combineReducers, createStore } from "redux"
 import { composeWithDevTools } from 'redux-devtools-extension/developmentOnly'
@@ -83,3 +83,4 @@ ReactDOM.render(
 // Learn more about service workers: https://bit.ly/CRA-PWA
 serviceWorker.unregister()
 ```
+
