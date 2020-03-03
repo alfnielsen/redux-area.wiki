@@ -53,6 +53,9 @@ const configureStore = () => {
 ```
 
 **index.ts**
+
+> It recommended to use an overlay for css like `Sass` (yarn add node-sass) or `styled-components` (yarn add styled-components)
+
 ```ts
 import React from "react"
 import ReactDOM from "react-dom"
@@ -80,7 +83,7 @@ serviceWorker.unregister()
 ```
 
 **config/AreaBase.ts**
-```
+```ts
 import AreaBase, { ActionCreatorInterceptorOptions } from 'redux-area'
 
 export const myCustomBase = new AreaBase({
@@ -129,7 +132,7 @@ export const myCustomBase = new AreaBase({
 ```
 
 **logic/MyArea.ts**
-```
+```ts
 import { useCreateArea } from "react-redux-action-dispatchers-hook"
 import { FetchAreaBase } from 'redux-area'
 
