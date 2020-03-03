@@ -29,7 +29,7 @@ Now add redux devtools (You need to install the [Browser extension](http://exten
 This is you can now start you project, happy hacking!
 
 
-### Standard file:
+## Standard file:
 **config/configureStore.ts**
 ```ts
 import { combineReducers, createStore } from "redux"
