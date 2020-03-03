@@ -155,7 +155,8 @@ export const loadName = area
 export const useLoadName = () =>
    useCreateArea(
       {
-         loadName: loadName.request
+         loadNameRequest: loadName.request,
+         loadNameSuccess: loadName.success
       },
       (state: typeof storeState) => state.myArea
    )
