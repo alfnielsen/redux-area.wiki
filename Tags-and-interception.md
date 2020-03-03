@@ -26,6 +26,20 @@ Remember that all tags are case sensitive.
 
 > It recommended to write all tags a CamelCase (Each word starting with an upper case letter)
 
+### Performance
+
+All interceptions in redux-area is done at action create time, not at action dispatch/run time.
+
+So it only add a negligible extra work at app startup.
+
+If you have runtime issues it's more likely the [immer](https://immerjs.github.io/immer/docs/introduction) proxy implementation that slows things down.
+
+For heavy computational logic ect. you should not use reducers, only for storing the results.
+
+You can also add 'normal' (non-immer) reducers with `add` if you find the need for this.
+
+(But its not recommended, due to the consistency of immutable state handling)
+
 ### Example
 
 In this example we use the `FetchAreaBase`, but add tags on the area and the loadName fetch method.
