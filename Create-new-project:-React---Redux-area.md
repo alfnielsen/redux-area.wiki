@@ -32,27 +32,27 @@ This is you can now start you project, happy hacking!
 ### Standard file:
 **configureStore.ts**
 ```ts
-import { createStore, combineReducers } from "redux"
-import { MyAreaRootReducer, IMyAreaState } from "./MyArea.ts"
+import { combineReducers, createStore } from "redux"
 import { composeWithDevTools } from 'redux-devtools-extension/developmentOnly'
+
+import { IMyAreaState, MyAreaRootReducer } from "../logic/MyArea"
 
 // Optional create full interface for entire store:
 export interface StoreState {
-  myArea: IMyAreaState
+   myArea: IMyAreaState
 }
 
 // Combined different areas into the store root reducer
 const rootReducer = combineReducers({
-  myArea: MyAreaRootReducer
+   myArea: MyAreaRootReducer
 })
 
 // Normal redux store setup
 const configureStore = () => {
-  const newStore = createStore(
-    rootReducer,
-    composeWithDevTools()
-  )
-  return newStore
+   const newStore = createStore(
+      rootReducer,
+      composeWithDevTools()
+   )
+   return newStore
 }
-
 ```
