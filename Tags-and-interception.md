@@ -42,7 +42,7 @@ let area = FetchAreaBase('MyApp').CreateArea({
 })
 //
 const loadName = area
-   .addFetch('loadName', ['loader'])
+   .addFetch('loadName', ['Loader'])
    .successAction((name:string)=>({ name }))
    .successProduce((draft, { name })=>{
       draft.name = name
@@ -55,9 +55,9 @@ The `loadName` will have 3 action and the actionName property:
 
 ```
 loadName = {
-    request: (...), // <- tag: ['All', 'Fetch', 'Important', 'User', ''] 
-    success: (...),
-    failure: (...),
+    request: (...), // <- tag: ['All', 'Fetch', 'Important', 'User', 'Loader', 'Request'] 
+    success: (...), // <- tag: ['All', 'Fetch', 'Important', 'User', 'Loader', 'Success']
+    failure: (...), // <- tag: ['All', 'Fetch', 'Important', 'User', 'Loader', 'Failure']
     actionName: 'loadName'
 }
 
