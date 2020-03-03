@@ -24,7 +24,7 @@ There are a couple of build in tags that are added automatically:
 
 Remember that all tags are case sensitive. 
 
-> It recommended to write all tags a CamelCase (Each word starting with a upper case)
+> It recommended to write all tags a CamelCase (Each word starting with an upper case letter)
 
 ### Example
 
