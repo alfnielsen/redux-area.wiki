@@ -14,8 +14,8 @@ let area = FetchAreaBase("MyApp").CreateArea({
 //
 const loadName = area
    .addFetch('loadName')
-   .successAction((name:string)=>({ name }))
-   .successProduce((draft, { name })=>{
+   .successAction((name: string) => ({ name }))
+   .successProduce((draft, { name }) => {
       draft.name = name
    })
    .baseFailure()
