@@ -79,3 +79,37 @@ ReactDOM.render(
 serviceWorker.unregister()
 ```
 
+
+```
+import { FetchAreaBase } from "redux-area";
+import { useCreateArea } from "react-redux-action-dispatchers-hook";
+import { storeState } from "./configureStore";
+
+const area = FetchAreaBase(")({
+  name: "My name"
+});
+area.options({
+  namePrefix: "@MyArea/"
+});
+
+const updateName = area
+  .add("updateName")
+  .action((name: string) => ({
+    name
+  }))
+  .produce((draft, { name }) => {
+    draft.name = name;
+  });
+
+// # Export Area
+export const useMyArea = () =>
+  useCreateArea(
+    {
+      updateName
+    },
+    (state: typeof globalRootReducer) => state.myArea
+  );
+
+export const MyAreaRootReducer = area.rootReducer();
+
+```
