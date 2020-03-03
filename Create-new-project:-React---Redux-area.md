@@ -1,6 +1,6 @@
 This is a command list for being up and running with a new project in minutes:
 
-> You need to have [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git), [Npm](https://www.npmjs.com/get-npm) and [Yarn](https://classic.yarnpkg.com/en/docs/install/#mac-stable) installed
+> You need to have [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git), [npm](https://www.npmjs.com/get-npm) and [Yarn](https://classic.yarnpkg.com/en/docs/install/#mac-stable) installed
 
 _(You can omit `yarn` and use `npm i <command>` instead)_
 
