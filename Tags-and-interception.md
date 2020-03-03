@@ -19,3 +19,48 @@ There are a couple of build in tags that are added automatically:
 | 'Request' | ..the `request` producer in `addFetch` | FetchAreaBase |
 | 'Success' | ..the `success` producer in `addFetch` | FetchAreaBase |
 | 'Failure' | ..the `failure` producer in `addFetch` | FetchAreaBase |
+
+### Case sensitive
+
+Remember that all tags are case sensitive. 
+
+> It recommended to write all tags a CamelCase (Each word starting with a upper case)
+
+### Example
+
+In this example we use the `FetchAreaBase`, but add tags on the area and the loadName fetch method.
+
+```
+import { FetchAreaBase } from './AreaBase'
+ 
+let area = FetchAreaBase('MyApp').CreateArea({
+   namePrefix: 'MyArea',
+   tags: ['Important', 'User'],
+   state: {
+      name: ''
+   }
+})
+//
+const loadName = area
+   .addFetch('loadName', ['loader'])
+   .successAction((name:string)=>({ name }))
+   .successProduce((draft, { name })=>{
+      draft.name = name
+   })
+   .baseFailure()
+
+```
+
+The `loadName` will have 3 action and the actionName property:
+
+```
+loadName = {
+    request: (...), // <- tag: ['All', 'Fetch', 'Important', 'User', ''] 
+    success: (...),
+    failure: (...),
+    actionName: 'loadName'
+}
+
+```
+
+
