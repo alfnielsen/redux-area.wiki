@@ -4,7 +4,7 @@ The `tag-interceptors` are defined in the [Area Base Options](https://github.com
 
 As a second argument for all `add` and `addFetch` method, you can add tags. 
 
-Each method will the intercepted by any matching `tag-interceptors`.
+Each method will be intercepted by any matching `tag-interceptors`.
 
 
 ### Standard tags
