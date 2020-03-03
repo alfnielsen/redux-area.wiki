@@ -37,20 +37,15 @@ import { composeWithDevTools } from 'redux-devtools-extension/developmentOnly'
 
 import { IMyAreaState, MyAreaRootReducer } from "../logic/MyArea"
 
-// Optional create full interface for entire store:
-export interface StoreState {
+// Combine different areas into the store root reducer
+export const storeState = {
    myArea: IMyAreaState
 }
-
-// Combine different areas into the store root reducer
-const rootReducer = combineReducers({
-   myArea: MyAreaRootReducer
-})
 
 // Normal redux store setup
 const configureStore = () => {
    const newStore = createStore(
-      rootReducer,
+      combineReducers(storeState),
       composeWithDevTools()
    )
    return newStore
