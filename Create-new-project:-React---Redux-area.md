@@ -42,7 +42,7 @@ export interface StoreState {
    myArea: IMyAreaState
 }
 
-// Combined different areas into the store root reducer
+// Combine different areas into the store root reducer
 const rootReducer = combineReducers({
    myArea: MyAreaRootReducer
 })
