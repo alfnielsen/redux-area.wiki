@@ -14,7 +14,7 @@ Add typescript and test
 ```
 Add redux packages including redux-area
 ```
->> yarn add redux react-redux redux-area
+>> yarn add redux react-redux @types/react-redux redux-area
 ```
 Note for testing redux-area version 0.4.0 you need to add @next: `redux-area@next`
 
