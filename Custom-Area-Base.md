@@ -92,7 +92,8 @@ export var AppAreaBase = new AreaBase({
       draft.errorMap[actionName] = {
          error,
          message: error.message,
-         count: draft.errorMap[actionName] ? draft.errorMap[actionName].count + 1 : 1 // maybe use error count for re-try pattern..
+         // We can use error count for re-try pattern or logging.
+         count: draft.errorMap[actionName] ? draft.errorMap[actionName].count + 1 : 1
       }
    }),
    baseActionsIntercept: ({ actionName }: ActionCreatorInterceptorOptions) => ({
