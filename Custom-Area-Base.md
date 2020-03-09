@@ -59,3 +59,62 @@ let area = myCustomBase.CreateArea({
 })
 
 ```
+
+
+This Custom AreaBase includes an ErrorMap:
+
+```ts
+import AreaBase, {}
+
+interface IAppAreaBaseState {
+   loading: boolean,
+   loadingMap: { [key: string]: boolean },
+   error?: Error,
+   errorMessage: string,
+   errorMap: { [key: string]: { error: Error, message: string, count: number } },
+}
+
+export var AppAreaBase = new AreaBase({
+   baseNamePrefix: "@@App",
+   addNameSlashes: true,
+   addShortNameSlashes: true,
+   baseState: {
+      loading: false,
+      loadingMap: {},
+      error: undefined,
+      errorMap: {},
+      errorMessage: ''
+   } as IAppAreaBaseState,
+   baseFailureAction: (error: Error) => ({ error }),
+   baseFailureProducer: ((draft, { error, actionName }) => {
+      draft.error = error
+      draft.errorMessage = error.message
+      draft.errorMap[actionName] = {
+         error,
+         message: error.message,
+         count: draft.errorMap[actionName] ? draft.errorMap[actionName].count + 1 : 1 // maybe use error count for re-try pattern..
+      }
+   }),
+   baseActionsIntercept: ({ actionName }: ActionCreatorInterceptorOptions) => ({
+      actionName
+   }),
+   baseInterceptors: {
+      "Request": [(draft, { actionName }) => {
+         draft.loading = true
+         draft.loadingMap[actionName] = true
+      }],
+      "Success": [(draft, { actionName }) => {
+         draft.loading = false
+         draft.loadingMap[actionName] = false
+         if (draft.errorMap[actionName]) {
+            draft.errorMap[actionName].count = 0 // reset count on success
+         }
+      }],
+      "Failure": [(draft, { actionName }) => {
+         draft.loading = false
+         draft.loadingMap[actionName] = false
+      }]
+   }
+})
+
+```
