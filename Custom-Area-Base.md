@@ -64,7 +64,7 @@ let area = myCustomBase.CreateArea({
 This Custom AreaBase includes an ErrorMap:
 
 ```ts
-import AreaBase, {}
+import AreaBase from "redux-area"
 
 interface IAppAreaBaseState {
    loading: boolean,
