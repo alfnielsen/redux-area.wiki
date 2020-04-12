@@ -3,7 +3,7 @@ but there are one problem related with babel transpilling.
 
 > babel transpilling is typically used by React (and react-create-app) and many other (lazy loading) frameworks
 
-### Dont make variable with methods on the Area class.
+### Dont make variable with methods from the Area class.
 
 One issue is that is will transpile es6 classes, into its own "non" class structure. 
 _(see _createClass for babel)_
