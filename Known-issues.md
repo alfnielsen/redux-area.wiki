@@ -8,7 +8,7 @@ but there are one problem related with babel transpilling.
 One issue is that is will transpile es6 classes, into its own "non" class structure. 
 _(see _createClass for babel)_
 
-Because of this you cannot do the following wiht your Area methods:
+Because of this you cannot do the following with your Area methods:
 ```ts
 // NOT CORRECT:
 const add = area.add // <- This will not work
