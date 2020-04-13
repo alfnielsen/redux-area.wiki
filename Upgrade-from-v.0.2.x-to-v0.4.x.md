@@ -9,12 +9,16 @@ const area = CreateReduxArea<IStateInterface>({
    ...stateInitData
 })
 .standFetchFailure(aciton, producer)
-area.option({ ...options })
+area.option({ 
+   namePrefix: "myArea"
+   ...options 
+})
 
 // To
 const AppAreaBase = FetchAreaBase("MyApp")
 
 const area = AppAreaBase.CreateArea({
+   namePrefix: "myArea",
    state: { ...stateData } as IStateInterface,
    ...option,
    //standardFauilure: ect...
