@@ -1,7 +1,9 @@
 ### AreaBase(s) replaces CreateReduxArea
 
-area option is remove. Options is set directly in either the AreaBase (Custom versions),
+area.option is remove. Options is set directly in either the AreaBase (Custom versions),
 or in the CreateArea method. This includes standard failures.
+
+See [Area-Options](https://github.com/alfnielsen/redux-area/wiki/Area-Options) and [Area-Base-Options](https://github.com/alfnielsen/redux-area/wiki/Area-Base-Options) 
 
 ```ts
 // From 
