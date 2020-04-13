@@ -11,7 +11,6 @@ All options area listed here:
 | *tags* | A list of tags added to all methods in this area |
 | *areaFailureAction*<br>*areaFailureProducer* | The `areaFailureAction` and `areaFailureProducer` can be added for generalized error handling for fetches. <br><br> When both is defined each area action can use the `.areaFailure()` instead of creating a custom failureAction/produce. |
 | *areaInterceptors* | The `areaInterceptors` are a map of `tag` interceptors. <br><br>See [Tags and interception](https://github.com/alfnielsen/redux-area/wiki/Tags-and-interception) for more details |
-| *actionInterceptor* |The `actionInterceptor` does the same as the `baseActionInterceptor` but only for the area.<br><br> See the full description on [Area Base Options](https://github.com/alfnielsen/redux-area/wiki/Area-Base-Options) |
 
 --- 
 
