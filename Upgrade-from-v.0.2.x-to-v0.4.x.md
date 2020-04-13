@@ -38,6 +38,23 @@ area.rootReducer
 area.rootReducer()
 ```
 
+
+### new options
+
+* addNameSlashes
+* addShortNameSlashes
+
+These will add "/" between App name defined in AreaBase, Area's namePrefix and the actionName
+
+If you use FatchAreaBase both will be **true** as default.
+FatchAreaBase will also add "@@" before teh App Name,
+
+You can always just create you own AreaBase (copy the code from the wiki page on Custom AreaBase's)
+and change the settings so they fit you application.
+
+
+
+
 ### Tips and new features:
 You can now omit any empty chain call on addFetch
 ```
