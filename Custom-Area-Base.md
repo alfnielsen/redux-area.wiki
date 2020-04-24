@@ -134,7 +134,7 @@ This enabled you to follow fetches, by holding on the the trackingUuid from your
 This enables an easy way of promise like handling of server call, but keeping full redux tracking.
 
 
-```
+```ts
 // AreaBase.ts
 import AreaBase, { ActionCreatorInterceptorOptions } from 'redux-area'
 
