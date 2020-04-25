@@ -121,7 +121,9 @@ export var AppAreaBase = new AreaBase({
 ```
 
 
-This Custom AreaBase includes an ErrorMap and a trackingMAp with the `Clear` tag (`.clear` is added to `addFetch` from 0.4.12):
+### This Custom AreaBase includes an ErrorMap and a trackingMAp
+
+This uses the `Clear` tag (`.clear` is added to `addFetch` from 0.4.12):
 
 ```ts
 // AreaBase.ts
