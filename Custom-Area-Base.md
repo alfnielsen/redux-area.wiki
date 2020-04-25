@@ -126,7 +126,6 @@ export var AppAreaBase = new AreaBase({
 This uses the `Clear` tag (`.clear` is added to `addFetch` from 0.4.12):
 
 ```ts
-// AreaBase.ts
 import AreaBase, { ActionCreatorInterceptorOptions } from 'redux-area'
 
 export enum ActionTracking {
