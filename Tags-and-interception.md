@@ -18,13 +18,14 @@ There are a couple of build in tags that are added automatically:
 | 'Fetch'   | ..all methods using `addFetch` | No |
 | 'Request' | ..the `request` producer in `addFetch` | FetchAreaBase |
 | 'Success' | ..the `success` producer in `addFetch` | FetchAreaBase |
+| 'Clear'   | ..the `clear` producer in `addFetch` | No |
 | 'Failure' | ..the `failure` producer in `addFetch` | FetchAreaBase |
 
 ### Case sensitive
 
 Remember that all tags are case sensitive. 
 
-> It recommended to write all tags a CamelCase (Each word starting with an upper case letter)
+> It's recommended to write all tags a Pascal Case (Each word starting with an upper case letter)
 
 ### Performance
 
