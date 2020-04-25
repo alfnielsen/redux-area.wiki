@@ -61,7 +61,7 @@ let area = myCustomBase.CreateArea({
 ```
 
 
-This Custom AreaBase includes an ErrorMap:
+### This Custom AreaBase includes an ErrorMap:
 
 ```ts
 import AreaBase from "redux-area"
@@ -119,3 +119,92 @@ export var AppAreaBase = new AreaBase({
 })
 
 ```
+
+
+This Custom AreaBase includes an ErrorMap and a trackingMAp with the `Clear` tag (`.clear` is added to `addFetch` from 0.4.12):
+
+```ts
+// AreaBase.ts
+import AreaBase, { ActionCreatorInterceptorOptions } from 'redux-area'
+
+export enum ActionTracking {
+  Requested = 'Requested',
+  Succeeded = 'Succeeded',
+  Failed = 'Failed',
+}
+export interface IAppAreaBaseState {
+  loading: boolean
+  trackingMap: { [actionName: string]: ActionTracking }
+  error?: Error
+  errorMessage: string
+  errorMap: {
+    [key: string]: {
+      error: Error
+      message: string
+      count: number
+      currentCount: number
+    }
+  }
+}
+
+export const AppAreaBase = new AreaBase({
+  baseNamePrefix: '@@Comcare',
+  addNameSlashes: true,
+  addShortNameSlashes: true,
+  baseState: {
+    loading: false,
+    trackingMap: {},
+    error: undefined,
+    errorMap: {},
+    errorMessage: '',
+  } as IAppAreaBaseState,
+  baseFailureAction: (error: Error) => ({ error }),
+  baseFailureProducer: (draft, { error, actionName }) => {
+    draft.error = error
+    draft.errorMessage = error.message
+    draft.errorMap[actionName] = {
+      error,
+      message: error.message,
+      count: draft.errorMap[actionName]
+        ? draft.errorMap[actionName].count + 1
+        : 1,
+      currentCount: draft.errorMap[actionName]
+        ? draft.errorMap[actionName].count + 1
+        : 1,
+    }
+  },
+  baseActionsIntercept: ({ actionName }: ActionCreatorInterceptorOptions) => ({
+    actionName,
+  }),
+  baseInterceptors: {
+    Request: [
+      (draft, { actionName }) => {
+        draft.loading = true
+        draft.trackingMap[actionName] = ActionTracking.Requested
+      },
+    ],
+    Success: [
+      (draft, { actionName }) => {
+        draft.loading = false
+        draft.trackingMap[actionName] = ActionTracking.Succeeded
+        if (draft.errorMap[actionName]) {
+          draft.errorMap[actionName].currentCount = 0
+        }
+      },
+    ],
+    Failure: [
+      (draft, { actionName }) => {
+        draft.loading = false
+        draft.trackingMap[actionName] = ActionTracking.Failed
+      },
+    ],
+    Clear: [
+      (draft, { actionName }) => {
+        delete draft.trackingMap[actionName]
+      },
+    ],
+  },
+})
+
+```
+
