@@ -211,7 +211,7 @@ export const AppAreaBase = new AreaBase({
 
 This will make it easy to track a server call, and display the tracking in view:
 
-```
+```ts
   // EX: Code in view. The 'trackingMap' is the in the ac
   // undefined if not tracking has started (or the clear method has been called)
   const trackCatalogRequest = trackingMap[myFetchAction.actionName] 
