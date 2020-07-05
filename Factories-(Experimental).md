@@ -46,7 +46,7 @@ export interface IEntityAreaBaseState {
 }
 
 const EntityAreaBase = new AreaBase({
-   baseNamePrefix: "@@App",
+   baseNamePrefix: "@@App/Entity",
    addNameSlashes: true,
    addShortNameSlashes: true,
    baseState: {
