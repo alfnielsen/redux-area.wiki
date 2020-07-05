@@ -41,6 +41,8 @@ export interface IEntity {
 }
 export interface IEntityAreaBaseState {
    current?: IEntity
+   error?: Error
+   errorMessage?: string
 }
 
 const EntityAreaBase = new AreaBase({
@@ -50,7 +52,12 @@ const EntityAreaBase = new AreaBase({
    baseState: {
       current: undefined
    } as IEntityAreaBaseState,
-   baseActionsIntercept: () => ({})
+   baseActionsIntercept: () => ({}),
+   baseFailureAction: (error: Error) => ({ error }),
+   baseFailureProducer: ((draft, { error }) => {
+      draft.error = error
+      draft.errorMessage = error.message
+   }),
 })
 
 // define standard load method:
