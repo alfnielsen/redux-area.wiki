@@ -87,6 +87,7 @@ export interface IUserEntity extends IEntity {
 }
 export interface IUserAreaState {
    current?: IUserEntity
+   countLoads: number // some other part of the area state
 }
 
 const area = EntityAreaBase.CreateArea({
