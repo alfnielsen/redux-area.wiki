@@ -2,6 +2,8 @@
 
 In the section to the right you can read about all parts of redux-area.
 
+If this is your first visit, start be reading the README in the github code
+
 
 Its recommend to create a custom AreaBase for your app, 
 but two standard AreaBases are provided for simple use: `SimpleAreaBase` and `FetchAreaBase`
