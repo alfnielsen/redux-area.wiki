@@ -2,16 +2,26 @@
 
 In the section to the right you can read about all parts of redux-area.
 
+
+Its recommend to create a custom AreaBase for your app, 
+but two standard AreaBases are provided for simple use: `SimpleAreaBase` and `FetchAreaBase`
+
+Ex: Defined AreaBase
 ```ts
-import { FetchAreaBase } from './AreaBase'
+// AppAreaBase.ts
+import { FetchAreaBase } from 'redux-area'
+const AppAreaBase = FetchAreaBase("MyApp");
+export default AppAreaBase
+```
+Ex: Create an area (It's recommended to have many areas (for all logic part), ex: one for each fetch )
+```ts
+// MyFirstArea.ts
+import { AppAreaBase } from './AppAreaBase'
  
-let area = FetchAreaBase("MyApp").CreateArea({
-   namePrefix: 'MyArea',
-   state: {
-      name: ''
-   }
+let area = AppAreaBase.Create('MyArea', {
+   name: ''
 })
-//
+
 const loadName = area
    .addFetch('loadName')
    .successAction((name: string) => ({ name }))
@@ -19,4 +29,7 @@ const loadName = area
       draft.name = name
    })
    .baseFailure()
+
+const export MyFirstAreaRootReducer = area.rootReducer()
 ```
+
