@@ -2,7 +2,7 @@
 
 In the section to the right you can read about all parts of redux-area.
 
-If this is your first visit, start be reading the README in the github code
+If this is your first visit, start be reading the [README](https://github.com/alfnielsen/redux-area#README.md) in the github code
 
 
 Its recommend to create a custom AreaBase for your app, 
