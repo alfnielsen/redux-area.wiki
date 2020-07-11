@@ -96,7 +96,7 @@ const area = EntityAreaBase.CreateArea({
    } as IUserAreaState
 })
 
-export const load = StandardLoadEntity("loadUser", area);
+export const load = StandardLoadEntity("loadUser", area as typeof EntityAreaBase.areaType);
 
 export const UserActions: {
    loadUser: load.request,
