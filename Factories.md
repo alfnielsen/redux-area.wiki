@@ -2,10 +2,6 @@
 
 `Support for BaseArea Factories`
 
-In the redux-area@next version there a now added a couple of experimental features.
-
-> npm install redux-area@next
-
 
 ### All types are now exported (There type definition!)
 
